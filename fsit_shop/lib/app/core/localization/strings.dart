@@ -54,6 +54,7 @@ class TStrings {
   static String invalidPrice = "invalidPrice";
   static String productAdded = "productAdded";
   static String productAddFailed = "productAddFailed";
+  static String backToHome = "backToHome";
   static String textRequired = "textRequired";
   static String nameNotValid = "nameNotValid";
   static String emailNotValid = "emailNotValid";

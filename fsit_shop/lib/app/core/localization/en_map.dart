@@ -43,6 +43,7 @@ Map<String, String> en = {
   TStrings.invalidPrice: "Invalid price",
   TStrings.productAdded: "Product added",
   TStrings.productAddFailed: "Failed to add product",
+  TStrings.backToHome: "Back to home screen",
   TStrings.textRequired: "*This field is required",
   TStrings.emailNotValid: "*Invalid email address",
   TStrings.nameNotValid: "*Invalid name",

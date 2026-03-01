@@ -43,6 +43,7 @@ Map<String, String> ar = {
   TStrings.invalidPrice: "سعر غير صالح",
   TStrings.productAdded: "تمت إضافة المنتج",
   TStrings.productAddFailed: "فشل إضافة المنتج",
+  TStrings.backToHome: "العودة للشاشة الرئيسية",
   TStrings.textRequired: "*هذا الحقل اجباري",
   TStrings.emailNotValid: "*البريد الالكتروني غير صالح",
   TStrings.nameNotValid: "*الاسم غير صالح",

@@ -17,7 +17,8 @@ class AddProductController extends GetxController {
 
   void setCategory(String? cat) => selectedCategory.value = cat;
 
-  Future<bool> submitProduct({
+  /// Returns (success, errorMessage). On success errorMessage is null.
+  Future<(bool, String?)> submitProduct({
     required String title,
     required num price,
     required String description,
@@ -38,8 +39,18 @@ class AddProductController extends GetxController {
     );
     submitLoading.value = false;
     if (res is DataSuccess<ProductModel>) {
-      return true;
+      return (true, null);
     }
-    return false;
+    if (res is DataFailed<ProductModel> && res.error != null) {
+      final data = res.error!.data;
+      String msg = 'Unknown error';
+      if (data is Map && data['message'] != null) {
+        msg = data['message'].toString();
+      } else if (data != null) {
+        msg = data.toString();
+      }
+      return (false, msg);
+    }
+    return (false, TStrings.productAddFailed.tr);
   }
 }

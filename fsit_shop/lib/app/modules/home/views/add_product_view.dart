@@ -178,18 +178,108 @@ class AddProductView extends GetView<AddProductController> {
     final category =
         controller.selectedCategory.value ??
         (controller.categories.isNotEmpty ? controller.categories.first : 'electronics');
-    final ok = await controller.submitProduct(
+    final (ok, errorMessage) = await controller.submitProduct(
       title: title,
       price: price,
       description: description,
       category: category,
       image: image.isNotEmpty ? image : 'https://via.placeholder.com/300',
     );
-    if (ok && Get.isSnackbarOpen != true) {
-      Get.snackbar(TStrings.ok.tr, TStrings.productAdded.tr);
-      Get.back();
-    } else if (!ok && Get.isSnackbarOpen != true) {
-      Get.snackbar(TStrings.ok.tr, TStrings.productAddFailed.tr);
+    if (ok) {
+      _showSuccessBottomSheet();
+    } else {
+      _showErrorBottomSheet(errorMessage ?? TStrings.productAddFailed.tr);
     }
+  }
+
+  void _showSuccessBottomSheet() {
+    final ctx = Get.context!;
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: TColors.whiteColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.check_circle, color: TColors.greenColor, size: 56.sp),
+              SizedBox(height: 16.h),
+              Text(
+                TStrings.productAdded.tr,
+                style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: TColors.textPrimary,
+                    ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 24.h),
+              CustomButton(
+                title: TStrings.backToHome.tr,
+                onTap: () {
+                  Get.back();
+                  _goToHome();
+                },
+                height: 52.h,
+              ),
+            ],
+          ),
+        ),
+      ),
+      isDismissible: true,
+      enableDrag: true,
+      isScrollControlled: true,
+    ).then((_) => _goToHome());
+  }
+
+  void _showErrorBottomSheet(String message) {
+    final ctx = Get.context!;
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: TColors.whiteColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline, color: TColors.redColor, size: 56.sp),
+              SizedBox(height: 16.h),
+              Text(
+                TStrings.productAddFailed.tr,
+                style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: TColors.textPrimary,
+                    ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                message,
+                style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: TColors.textGrey),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 24.h),
+              CustomButton(
+                title: TStrings.ok.tr,
+                onTap: () => Get.back(),
+                height: 52.h,
+              ),
+            ],
+          ),
+        ),
+      ),
+      isDismissible: true,
+      enableDrag: true,
+      isScrollControlled: true,
+    );
+  }
+
+  void _goToHome() {
+    Get.back();
   }
 }

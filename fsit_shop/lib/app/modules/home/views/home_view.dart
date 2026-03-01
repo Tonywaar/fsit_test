@@ -25,7 +25,7 @@ class HomeView extends GetView<HomeController> {
           SliverToBoxAdapter(child: _buildSearchField(context)),
           SliverToBoxAdapter(
             child: Obx(() {
-              if (controller.categoriesLoading.value) {
+              if (controller.productsLoading.value) {
                 return Skeletonizer(enabled: true, child: _buildCategoriesSkeleton(context));
               }
               return _buildCategories(context);

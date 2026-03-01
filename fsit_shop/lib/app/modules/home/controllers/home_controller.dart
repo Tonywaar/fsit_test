@@ -10,7 +10,6 @@ class HomeController extends GetxController {
   final Rx<String> selectedCategory = 'All'.obs;
   final Rx<String> searchQuery = ''.obs;
   final RxBool productsLoading = false.obs;
-  final RxBool categoriesLoading = false.obs;
 
   List<ProductModel> get filteredProducts {
     var list = products.toList();
@@ -37,18 +36,15 @@ class HomeController extends GetxController {
 
   Future<void> loadProducts() async {
     productsLoading.value = true;
-    categoriesLoading.value = true;
     final res = await _dataService.getData<List<ProductModel>>(
       endPoint: DataConsts.productsAPI,
       fromJson: (data) => (data as List<dynamic>).map((e) => ProductModel.fromJson(e)).toList(),
     );
     productsLoading.value = false;
-    categoriesLoading.value = false;
 
     if (res is DataSuccess<List<ProductModel>> && res.data != null) {
       products.assignAll(res.data!);
 
-      // لفة على المنتجات وتجميع التصنيفات الفريدة منها
       final Set<String> catSet = {};
       for (final p in products) {
         final c = p.category?.trim();
