@@ -12,7 +12,14 @@ class AddProductController extends GetxController {
   @override
   void onInit() {
     categories.value = Get.find<HomeController>().categories;
+
     super.onInit();
+  }
+
+  @override
+  void onReady() {
+    categories.removeWhere((element) => element == "All");
+    super.onReady();
   }
 
   void setCategory(String? cat) => selectedCategory.value = cat;

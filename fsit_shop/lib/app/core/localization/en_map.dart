@@ -1,7 +1,7 @@
 import 'strings.dart';
 
 Map<String, String> en = {
-  TStrings.appName: "ShopHub",
+  TStrings.appName: "Future Solution Store",
   TStrings.home: "Home",
   TStrings.cart: "Cart",
   TStrings.settings: "Settings",

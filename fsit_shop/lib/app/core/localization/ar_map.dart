@@ -1,7 +1,7 @@
 import 'strings.dart';
 
 Map<String, String> ar = {
-  TStrings.appName: "شوب هب",
+  TStrings.appName: "متجر الحلول المستقبلية",
   TStrings.home: "الرئيسية",
   TStrings.cart: "السلة",
   TStrings.settings: "الإعدادات",
