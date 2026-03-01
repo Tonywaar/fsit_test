@@ -1,10 +1,9 @@
 import 'package:fsit_shop/export.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 class AppFunctions {
   static void print(dynamic object) {
     if (!kReleaseMode) {
-      print(object);
+      debugPrint(object.toString());
     }
   }
 

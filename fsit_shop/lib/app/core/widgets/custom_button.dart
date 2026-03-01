@@ -78,6 +78,7 @@ class _CustomButtonState extends State<CustomButton> {
                   border: widget.withBorder && !widget.isColorsToggled
                       ? Border.all(color: widget.borderColor ?? Theme.of(context).dividerColor)
                       : null,
+                  boxShadow: [TColors.boxShadow(color: widget.color)],
                 ),
                 child: Stack(
                   children: [

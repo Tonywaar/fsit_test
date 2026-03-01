@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:fsit_shop/export.dart';
 
 class LabeledTextField extends StatefulWidget {
@@ -32,7 +31,14 @@ class LabeledTextField extends StatefulWidget {
     this.autoValidateMode = false,
     this.isLTR = false,
     this.colorOfEye,
+    this.labelIcon,
+    this.isRequired = false,
+    this.maxLines = 1,
   });
+
+  final Widget? labelIcon;
+
+  final bool isRequired;
 
   final Widget? prefix;
   final bool isPassword;
@@ -62,6 +68,7 @@ class LabeledTextField extends StatefulWidget {
   final bool readOnly;
   final bool autoValidateMode;
   final Color? colorOfEye;
+  final int maxLines;
 
   @override
   State<LabeledTextField> createState() => _LabeledTextFieldState();
@@ -75,12 +82,25 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: Theme.of(context).textTheme.titleMedium),
         Row(
-          crossAxisAlignment: .center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            if (widget.prefix != null) ...[widget.prefix!, 10.horizontalSpace],
-            if (widget.isLTR) Directionality(textDirection: .ltr, child: customTextField()) else customTextField(),
+            if (widget.labelIcon != null) ...[widget.labelIcon!, 6.horizontalSpace],
+            Flexible(child: Text(widget.label, style: Theme.of(context).textTheme.titleMedium)),
+            if (widget.isRequired)
+              Text(' *', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.redColor)),
+          ],
+        ),
+
+        SizedBox(height: 12.h),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // if (widget.prefix != null) ...[widget.prefix!, 10.horizontalSpace],
+            if (widget.isLTR)
+              Directionality(textDirection: TextDirection.ltr, child: customTextField())
+            else
+              customTextField(),
           ],
         ),
       ],
@@ -115,35 +135,14 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
         validator: widget.validator,
         keyboardType: widget.keyboardType ?? (widget.isNumber ? TextInputType.number : null),
         readOnly: widget.readOnly,
+        maxLines: widget.maxLines,
         inputFormatters: [if (widget.isNumber) FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+
         decoration: InputDecoration(
-          filled: false,
-          hintTextDirection: widget.textDirection,
-          hintText: widget.hint,
-          counterText: '',
-          suffix:
-              widget.suffixIcon ??
-              (widget.isPassword
-                  ? IconButton(
-                      onPressed: () {
-                        isVisible = !isVisible;
-                        setState(() {});
-                      },
-                      icon: Icon(!isVisible ? CupertinoIcons.eye : CupertinoIcons.eye_slash, color: widget.colorOfEye),
-                    )
-                  : SizedBox.shrink()),
-          contentPadding: EdgeInsets.symmetric(horizontal: 5.w),
-          //.copyWith(top: widget.isPassword || widget.prefix != null ? 0 : 15.h),
-          hintStyle: Theme.of(context).textTheme.bodyMedium,
-          errorStyle: Theme.of(
-            context,
-          ).textTheme.bodySmall!.copyWith(color: TColors.redColor, fontSize: 12.sp, height: 0),
-          errorBorder: UnderlineInputBorder(borderSide: BorderSide(color: TColors.redColor)),
-          focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: TColors.primary)),
-          enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: TColors.greyColor)),
-          focusedErrorBorder: UnderlineInputBorder(borderSide: BorderSide(color: TColors.redColor)),
-          disabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: TColors.greyColor)),
+          hint: Text(widget.hint),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
         ),
+
         obscureText: widget.isPassword && !isVisible,
         style: TextStyle(letterSpacing: 1.15, fontSize: 18.sp),
       ),

@@ -8,6 +8,8 @@ abstract class Routes {
   static const NAVIGATION = _Paths.NAVIGATION;
   static const CART = _Paths.CART;
   static const SETTINGS = _Paths.SETTINGS;
+  static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
+  static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
 }
 
 abstract class _Paths {
@@ -17,4 +19,6 @@ abstract class _Paths {
   static const NAVIGATION = '/navigation';
   static const CART = '/cart';
   static const SETTINGS = '/settings';
+  static const PRODUCT_DETAILS = '/product-details';
+  static const ADD_PRODUCT = '/add-product';
 }

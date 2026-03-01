@@ -6,7 +6,7 @@ import 'package:fsit_shop/export.dart';
 class CartService extends GetxService {
   static CartService get instance => Get.find<CartService>();
 
-  int get itemsCount => cart?.products?.length ?? 0;
+  int get itemsCount => cart?.itemsCount ?? 0;
 
   CartModel? get cart {
     String? userData = cache.read(CacheHelper.cart);

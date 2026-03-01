@@ -11,7 +11,7 @@ class DataService {
   Future<DataState<T>> getData<T>({
     required String endPoint,
     Map<String, dynamic>? queryParameters,
-    required Function(Map<String, dynamic>) fromJson,
+    required Function(dynamic) fromJson,
   }) async {
     try {
       final response = await _dio.get(
@@ -28,7 +28,7 @@ class DataService {
   Future<DataState<T>> postData<T>({
     dynamic data,
     required String endPoint,
-    required Function(Map<String, dynamic>) fromJson,
+    required Function(dynamic) fromJson,
   }) async {
     try {
       final response = await _dio.post(
@@ -45,7 +45,7 @@ class DataService {
   Future<DataState<T>> postFormData<T>({
     required dio.FormData formData,
     required String endPoint,
-    required Function(Map<String, dynamic>) fromJson,
+    required Function(dynamic) fromJson,
   }) async {
     try {
       final response = await _dio.post(
@@ -62,7 +62,7 @@ class DataService {
   Future<DataState<T>> deleteData<T>({
     dynamic data,
     required String endPoint,
-    required Function(Map<String, dynamic>) fromJson,
+    required Function(dynamic) fromJson,
   }) async {
     try {
       final response = await _dio.delete(
@@ -76,11 +76,7 @@ class DataService {
     }
   }
 
-  Future<DataState<T>> putData<T>({
-    dynamic data,
-    required String endPoint,
-    required Function(Map<String, dynamic>) fromJson,
-  }) async {
+  Future<DataState<T>> putData<T>({dynamic data, required String endPoint, required Function(dynamic) fromJson}) async {
     try {
       final response = await _dio.put(
         DataConsts.baseUrl + endPoint,
@@ -95,12 +91,12 @@ class DataService {
 
   Future<DataState<T>> handleDataState<T>({
     required dio.Response? response,
-    required Function(Map<String, dynamic>) fromJson,
+    required Function(dynamic) fromJson,
   }) async {
     if (response != null) {
       if (response.statusCode == HttpStatus.ok || response.statusCode == HttpStatus.created) {
         try {
-          var result = fromJson(response.data);
+          var result = fromJson(response.data) as T;
 
           return DataSuccess(result);
         } catch (e) {

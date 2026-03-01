@@ -16,4 +16,8 @@ class TColors {
   static const Color textPrimary = Color(0xFF0E0F12);
   static const Color textSecondary = Color(0xff373737);
   static const Color textGrey = Color(0xFF555555);
+
+  static BoxShadow boxShadow({Color? color}) {
+    return BoxShadow(color: (color ?? textPrimary).withValues(alpha: .25), blurRadius: 5, offset: const Offset(0, 5));
+  }
 }

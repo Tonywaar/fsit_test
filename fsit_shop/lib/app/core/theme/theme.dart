@@ -15,5 +15,6 @@ class TAppTheme {
     textTheme: TTextTheme.lightTextTheme,
     inputDecorationTheme: TTextFieldTheme.lightInputDecorationTheme,
     canvasColor: TColors.primary,
+    appBarTheme: TAppBarTheme.appBarTheme,
   );
 }

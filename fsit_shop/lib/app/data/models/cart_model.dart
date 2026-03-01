@@ -1,30 +1,25 @@
-import 'product_model.dart';
+import 'cart_item_model.dart';
 
 class CartModel {
   int? id;
   int? userId;
-  List<ProductModel>? products;
+  List<CartItemModel> items;
 
-  CartModel({this.id, this.userId, this.products});
+  CartModel({List<CartItemModel>? items}) : items = items ?? <CartItemModel>[];
 
-  CartModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    if (json['products'] != null) {
-      products = <ProductModel>[];
-      json['products'].forEach((v) {
-        products!.add(ProductModel.fromJson(v));
-      });
+  int get itemsCount => items.fold<int>(0, (sum, e) => sum + e.quantity);
+
+  double get subtotal => items.fold<double>(0, (sum, e) => sum + e.lineTotal);
+
+  CartModel.fromJson(Map<String, dynamic> json) : items = [] {
+    if (json['items'] != null) {
+      for (final v in json['items'] as List) {
+        items.add(CartItemModel.fromJson(v as Map<String, dynamic>));
+      }
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['userId'] = userId;
-    if (products != null) {
-      data['products'] = products!.map((v) => v.toJson()).toList();
-    }
-    return data;
+    return {'items': items.map((v) => v.toJson()).toList()};
   }
 }

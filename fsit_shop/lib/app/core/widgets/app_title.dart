@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:fsit_shop/export.dart';
 
 class AppTitle extends StatelessWidget {

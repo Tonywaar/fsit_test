@@ -9,7 +9,7 @@ class ProductModel {
 
   ProductModel({this.id, this.title, this.price, this.description, this.category, this.image, this.rating});
 
-  ProductModel.fromJson(Map<String, dynamic> json) {
+  ProductModel.fromJson(dynamic json) {
     id = json['id'];
     title = json['title'];
     price = json['price'];
@@ -39,13 +39,13 @@ class ProductModel {
 }
 
 class Rating {
-  num? rate;
+  double? rate;
   int? count;
 
   Rating({this.rate, this.count});
 
   Rating.fromJson(Map<String, dynamic> json) {
-    rate = json['rate'];
+    rate = json['rate'] != null ? json['rate'] + .0 : 0;
     count = json['count'];
   }
 
