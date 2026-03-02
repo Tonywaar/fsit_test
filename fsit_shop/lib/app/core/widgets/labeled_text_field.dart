@@ -96,7 +96,6 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // if (widget.prefix != null) ...[widget.prefix!, 10.horizontalSpace],
             if (widget.isLTR)
               Directionality(textDirection: TextDirection.ltr, child: customTextField())
             else
