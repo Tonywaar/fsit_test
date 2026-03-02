@@ -97,9 +97,21 @@ class _CartItemTile extends GetView<CartController> {
                   ],
                 ),
                 4.verticalSpace,
-                Text(
-                  '\$${p.price?.toStringAsFixed(2) ?? '0'}',
-                  style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: TColors.primary),
+                Row(
+                  children: [
+                    Text(
+                      '\$${(item.quantity * (p.price ?? 0)).toStringAsFixed(2)}',
+                      style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: TColors.primary),
+                    ),
+                    Text(
+                      ' = ${item.quantity} x ',
+                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400, color: TColors.textGrey),
+                    ),
+                    Text(
+                      '\$${p.price?.toStringAsFixed(2) ?? '0'}',
+                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500, color: TColors.textSecondary),
+                    ),
+                  ],
                 ),
 
                 Row(
