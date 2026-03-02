@@ -2,7 +2,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="fsit_shop"
+        android:label="FS Shop"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
