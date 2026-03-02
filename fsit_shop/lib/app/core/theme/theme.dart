@@ -17,5 +17,7 @@ class TAppTheme {
     inputDecorationTheme: TTextFieldTheme.lightInputDecorationTheme,
     canvasColor: TColors.primary,
     appBarTheme: TAppBarTheme.appBarTheme,
+    bottomSheetTheme: BottomSheetThemeData(backgroundColor: Colors.transparent),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(backgroundColor: Colors.transparent),
   );
 }

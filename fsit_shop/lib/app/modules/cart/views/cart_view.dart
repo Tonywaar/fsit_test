@@ -46,6 +46,7 @@ class CartView extends GetView<CartController> {
               ...items.map((item) => _CartItemTile(item: item)),
               16.verticalSpace,
               _OrderSummary(),
+              160.verticalSpace,
             ],
           ),
         );

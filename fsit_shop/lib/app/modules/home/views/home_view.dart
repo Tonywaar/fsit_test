@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:fsit_shop/export.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -12,100 +14,115 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: TColors.bgColor,
-      floatingActionButton: IconButton(
-        onPressed: () => Get.toNamed(Routes.ADD_PRODUCT),
-        tooltip: TStrings.addProduct.tr,
-        icon: Container(
-          padding: EdgeInsets.all(18.r),
-          decoration: BoxDecoration(
-            color: Colors.red,
-            gradient: TColors.gradient,
-            shape: BoxShape.circle,
-            boxShadow: [TColors.boxShadow(color: TColors.primary)],
-          ),
-          child: Icon(Icons.add, color: TColors.whiteColor),
-        ),
-      ),
-      body: Column(
-        children: [
-          _buildAppBar(context),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () => controller.loadProducts(),
-              backgroundColor: TColors.bgColor,
-              color: TColors.primary,
-              child: CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(child: _buildSearchField(context)),
-                  SliverToBoxAdapter(
-                    child: Obx(() {
-                      if (controller.productsLoading.value) {
-                        return Skeletonizer(enabled: true, child: _buildCategoriesSkeleton(context));
-                      }
-                      return _buildCategories(context);
-                    }),
-                  ),
-                  SliverPadding(
-                    padding: EdgeInsets.all(16.w),
-                    sliver: Obx(() {
-                      controller.searchQuery.value;
-                      if (controller.productsLoading.value) {
-                        return SliverToBoxAdapter(
-                          child: Skeletonizer(enabled: true, child: _buildProductsGridSkeleton(context)),
-                        );
-                      }
-                      final list = controller.filteredProducts;
-                      if (list.isEmpty) {
-                        return SliverToBoxAdapter(
-                          child: Padding(
-                            padding: EdgeInsets.only(top: 40.h),
-                            child: Center(
-                              child: Text(
-                                TStrings.noProducts.tr,
-                                style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textGrey),
-                              ),
-                            ),
-                          ),
-                        );
-                      }
-                      return SliverGrid(
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          mainAxisSpacing: 12.h,
-                          crossAxisSpacing: 12.w,
-                          childAspectRatio: 0.72,
-                        ),
-                        delegate: SliverChildBuilderDelegate(
-                          (_, i) => ProductCard(product: list[i]),
-                          childCount: list.length,
-                        ),
-                      );
-                    }),
-                  ),
-                ],
+      floatingActionButton: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 80),
+          child: IconButton(
+            onPressed: () => Get.toNamed(Routes.ADD_PRODUCT),
+            tooltip: TStrings.addProduct.tr,
+            icon: Container(
+              padding: EdgeInsets.all(18.r),
+              decoration: BoxDecoration(
+                color: Colors.red,
+                gradient: TColors.gradient,
+                shape: BoxShape.circle,
+                boxShadow: [TColors.boxShadow(color: TColors.primary)],
               ),
+              child: Icon(Icons.add, color: TColors.whiteColor),
             ),
           ),
+        ),
+      ),
+
+      body: Stack(
+        children: [
+          RefreshIndicator(
+            onRefresh: () => controller.loadProducts(),
+            backgroundColor: TColors.bgColor,
+            color: TColors.primary,
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(child: _buildAppBar(context, noText: true)),
+                SliverToBoxAdapter(child: _buildSearchField(context)),
+
+                SliverToBoxAdapter(
+                  child: Obx(() {
+                    if (controller.productsLoading.value) {
+                      return Skeletonizer(enabled: true, child: _buildCategoriesSkeleton(context));
+                    }
+                    return _buildCategories(context);
+                  }),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.all(16.w),
+                  sliver: Obx(() {
+                    controller.searchQuery.value;
+                    if (controller.productsLoading.value) {
+                      return SliverToBoxAdapter(
+                        child: Skeletonizer(enabled: true, child: _buildProductsGridSkeleton(context)),
+                      );
+                    }
+                    final list = controller.filteredProducts;
+                    if (list.isEmpty) {
+                      return SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.only(top: 40.h),
+                          child: Center(
+                            child: Text(
+                              TStrings.noProducts.tr,
+                              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textGrey),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return SliverGrid(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 12.h,
+                        crossAxisSpacing: 12.w,
+                        childAspectRatio: 0.72,
+                      ),
+                      delegate: SliverChildBuilderDelegate(
+                        (_, i) => ProductCard(product: list[i]),
+                        childCount: list.length,
+                      ),
+                    );
+                  }),
+                ),
+                SliverToBoxAdapter(child: SizedBox(height: 200)),
+              ],
+            ),
+          ),
+
+          _buildAppBar(context),
         ],
       ),
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
-    return Container(
-      color: TColors.whiteColor,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-      child: SafeArea(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              TStrings.appName.tr,
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600, color: TColors.textPrimary),
-            ),
-          ],
+  Widget _buildAppBar(BuildContext context, {bool noText = false}) {
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+        child: Container(
+          color: TColors.whiteColor.withValues(alpha: .5),
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.w,
+            vertical: 16.h,
+          ).copyWith(top: MediaQuery.of(context).viewPadding.top + 10, bottom: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                TStrings.appName.tr,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: noText ? Colors.transparent : TColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -169,7 +186,7 @@ class HomeView extends GetView<HomeController> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: controller.categories.length,
-        separatorBuilder: (_, __) => 8.horizontalSpace,
+        separatorBuilder: (_, _) => 8.horizontalSpace,
         itemBuilder: (_, i) {
           final cat = controller.categories[i];
           return Obx(() {
@@ -208,7 +225,7 @@ class HomeView extends GetView<HomeController> {
         childAspectRatio: 0.72,
       ),
       itemCount: 6,
-      itemBuilder: (_, __) => SkeletonProductCard(),
+      itemBuilder: (_, _) => SkeletonProductCard(),
     );
   }
 }
