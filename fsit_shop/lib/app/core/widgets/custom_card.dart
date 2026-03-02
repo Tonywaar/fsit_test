@@ -57,7 +57,7 @@ class CustomCard extends StatelessWidget {
                           TColors.boxShadow(
                             color: shadowColor ?? TColors.greyColor,
                             blurRadius: 10,
-                            offset: const Offset(0, 2),
+                            offset: const Offset(0, 3),
                           ),
                         ]
                       : null,

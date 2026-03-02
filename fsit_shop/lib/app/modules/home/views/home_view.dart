@@ -26,61 +26,67 @@ class HomeView extends GetView<HomeController> {
           child: Icon(Icons.add, color: TColors.whiteColor),
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: () => controller.loadProducts(),
-        backgroundColor: TColors.bgColor,
-        color: TColors.primary,
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(child: _buildAppBar(context)),
-            SliverToBoxAdapter(child: _buildSearchField(context)),
-            SliverToBoxAdapter(
-              child: Obx(() {
-                if (controller.productsLoading.value) {
-                  return Skeletonizer(enabled: true, child: _buildCategoriesSkeleton(context));
-                }
-                return _buildCategories(context);
-              }),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.all(16.w),
-              sliver: Obx(() {
-                controller.searchQuery.value;
-                if (controller.productsLoading.value) {
-                  return SliverToBoxAdapter(
-                    child: Skeletonizer(enabled: true, child: _buildProductsGridSkeleton(context)),
-                  );
-                }
-                final list = controller.filteredProducts;
-                if (list.isEmpty) {
-                  return SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.only(top: 40.h),
-                      child: Center(
-                        child: Text(
-                          TStrings.noProducts.tr,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textGrey),
+      body: Column(
+        children: [
+          _buildAppBar(context),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () => controller.loadProducts(),
+              backgroundColor: TColors.bgColor,
+              color: TColors.primary,
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(child: _buildSearchField(context)),
+                  SliverToBoxAdapter(
+                    child: Obx(() {
+                      if (controller.productsLoading.value) {
+                        return Skeletonizer(enabled: true, child: _buildCategoriesSkeleton(context));
+                      }
+                      return _buildCategories(context);
+                    }),
+                  ),
+                  SliverPadding(
+                    padding: EdgeInsets.all(16.w),
+                    sliver: Obx(() {
+                      controller.searchQuery.value;
+                      if (controller.productsLoading.value) {
+                        return SliverToBoxAdapter(
+                          child: Skeletonizer(enabled: true, child: _buildProductsGridSkeleton(context)),
+                        );
+                      }
+                      final list = controller.filteredProducts;
+                      if (list.isEmpty) {
+                        return SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.only(top: 40.h),
+                            child: Center(
+                              child: Text(
+                                TStrings.noProducts.tr,
+                                style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textGrey),
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                      return SliverGrid(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 12.h,
+                          crossAxisSpacing: 12.w,
+                          childAspectRatio: 0.72,
                         ),
-                      ),
-                    ),
-                  );
-                }
-                return SliverGrid(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 12.h,
-                    crossAxisSpacing: 12.w,
-                    childAspectRatio: 0.72,
+                        delegate: SliverChildBuilderDelegate(
+                          (_, i) => ProductCard(product: list[i]),
+                          childCount: list.length,
+                        ),
+                      );
+                    }),
                   ),
-                  delegate: SliverChildBuilderDelegate(
-                    (_, i) => ProductCard(product: list[i]),
-                    childCount: list.length,
-                  ),
-                );
-              }),
+                ],
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

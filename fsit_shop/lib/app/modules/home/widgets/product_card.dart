@@ -1,4 +1,5 @@
 import 'package:fsit_shop/app/modules/home/controllers/home_controller.dart';
+import 'package:fsit_shop/app/modules/home/widgets/rating_star.dart';
 
 import '../../../../export.dart';
 import '../../../data/models/product_model.dart';
@@ -19,7 +20,16 @@ class ProductCard extends GetView<HomeController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(flex: 3, child: NetworkMedia(product.image ?? '', isCover: false)),
+            Expanded(
+              flex: 3,
+              child: Stack(
+                alignment: AlignmentGeometry.center,
+                children: [
+                  NetworkMedia(product.image ?? '', isCover: false),
+                  Positioned(top: 5, left: 5, child: RatingStar(value: (product.rating?.rate ?? 0) / 5)),
+                ],
+              ),
+            ),
             Padding(
               padding: EdgeInsets.all(12.w),
               child: Column(
