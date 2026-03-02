@@ -21,52 +21,101 @@ class SettingsView extends GetView<SettingsController> {
         ),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_buildOptionsList(context)]),
+      body: Padding(
+        padding: EdgeInsets.all(16.w),
+        child: Column(
+          children: [
+            12.verticalSpace,
+            Container(
+              width: Get.width,
+              height: 75,
+              padding: EdgeInsets.all(12.r),
+              decoration: BoxDecoration(
+                color: TColors.whiteColor,
+                borderRadius: BorderRadius.circular(16.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: TColors.greyColor.withValues(alpha: 0.15),
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  AspectRatio(
+                    aspectRatio: 1,
+                    child: ClipOval(
+                      child: Container(
+                        height: 35,
+                        width: 35,
+                        decoration: BoxDecoration(gradient: TColors.gradient),
+                        child: Icon(IconsaxPlusBold.profile, color: Colors.white.withValues(alpha: .85)),
+                      ),
+                    ),
+                  ),
+                  16.horizontalSpace,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("User Name", style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        "+963 935 977 912",
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textDirection: TextDirection.ltr,
+                      ),
+                    ],
+                  ).expanded(),
+                ],
+              ),
+            ),
+
+            32.verticalSpace,
+            _buildOptionsList(context),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildOptionsList(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(top: 16.h, left: 16.w, right: 16.w),
-      child: Container(
-        decoration: BoxDecoration(
-          color: TColors.whiteColor,
-          borderRadius: BorderRadius.circular(16.r),
-          boxShadow: [
-            BoxShadow(color: TColors.greyColor.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 2)),
-          ],
-        ),
-        child: Column(
-          children: [
-            _listTile(context, icon: IconsaxPlusLinear.receipt_2_1, title: TStrings.orders.tr, onTap: () {}),
-            _divider(),
-            _listTile(context, icon: IconsaxPlusLinear.heart, title: TStrings.favorites.tr, onTap: () {}),
-            _divider(),
-            Obx(
-              () => _listTile(
-                context,
-                icon: IconsaxPlusLinear.translate,
-                title: TStrings.appLanguage.tr,
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CustomLanguageSwitch(
-                      value: controller.isArabic.value,
-                      onChanged: () => controller.toggleLanguage(!controller.isArabic.value),
-                      activeThumbColor: TColors.primary,
-                    ),
-                  ],
-                ),
+    return Container(
+      decoration: BoxDecoration(
+        color: TColors.whiteColor,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(color: TColors.greyColor.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 2)),
+        ],
+      ),
+      child: Column(
+        children: [
+          _listTile(context, icon: IconsaxPlusLinear.receipt_2_1, title: TStrings.orders.tr, onTap: () {}),
+          _divider(),
+          _listTile(context, icon: IconsaxPlusLinear.heart, title: TStrings.favorites.tr, onTap: () {}),
+          _divider(),
+          Obx(
+            () => _listTile(
+              context,
+              icon: IconsaxPlusLinear.translate,
+              title: TStrings.appLanguage.tr,
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CustomLanguageSwitch(
+                    value: controller.isArabic.value,
+                    onChanged: () => controller.toggleLanguage(!controller.isArabic.value),
+                    activeThumbColor: TColors.primary,
+                  ),
+                ],
               ),
             ),
-            _divider(),
-            _listTile(context, icon: IconsaxPlusLinear.shield_tick, title: TStrings.privacyPolicy.tr, onTap: () {}),
-            _divider(),
-            _listTile(context, icon: IconsaxPlusLinear.message_question, title: TStrings.contactUs.tr, onTap: () {}),
-          ],
-        ),
+          ),
+          _divider(),
+          _listTile(context, icon: IconsaxPlusLinear.shield_tick, title: TStrings.privacyPolicy.tr, onTap: () {}),
+          _divider(),
+          _listTile(context, icon: IconsaxPlusLinear.message_question, title: TStrings.contactUs.tr, onTap: () {}),
+        ],
       ),
     );
   }

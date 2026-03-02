@@ -30,7 +30,7 @@ class TTextTheme {
     ),
     titleMedium: const TextStyle().copyWith(
       fontSize: 18.sp,
-      fontWeight: FontWeight.w400,
+      fontWeight: FontWeight.w500,
       fontFamily: 'Rubik',
       color: TColors.textSecondary,
     ),

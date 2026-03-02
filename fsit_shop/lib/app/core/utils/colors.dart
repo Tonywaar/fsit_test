@@ -20,4 +20,10 @@ class TColors {
   static BoxShadow boxShadow({Color? color}) {
     return BoxShadow(color: (color ?? textPrimary).withValues(alpha: .25), blurRadius: 5, offset: const Offset(0, 5));
   }
+
+  static LinearGradient gradient = LinearGradient(
+    colors: [TColors.redColor, TColors.primary],
+    begin: AlignmentGeometry.topLeft,
+    end: AlignmentGeometry.bottomRight,
+  );
 }
