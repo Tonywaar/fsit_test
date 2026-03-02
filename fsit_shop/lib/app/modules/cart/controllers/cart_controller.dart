@@ -5,8 +5,10 @@ import 'package:fsit_shop/export.dart';
 
 class CartController extends GetxController {
   final CartService _cartService = CartService.instance;
+  final DataService _dataService = injector<DataService>();
 
   final Rx<CartModel> cart = CartModel().obs;
+  final RxBool checkoutLoading = false.obs;
 
   List<CartItemModel> get items => cart.value.items;
 
@@ -67,5 +69,47 @@ class CartController extends GetxController {
   void clearCart() {
     cart.value = CartModel();
     _cartService.clearCartData();
+  }
+
+  Future<(bool success, String? errorMessage)> submitCart() async {
+    if (cart.value.items.isEmpty) {
+      return (false, 'السلة فارغة');
+    }
+    checkoutLoading.value = true;
+    final List<Map<String, dynamic>> products = [];
+    for (final item in cart.value.items) {
+      final p = {
+        'id': item.product.id,
+        'title': item.product.title,
+        'price': item.product.price,
+        'description': item.product.description,
+        'category': item.product.category,
+        'image': item.product.image ?? '',
+      };
+      for (var i = 0; i < item.quantity; i++) {
+        products.add(Map<String, dynamic>.from(p));
+      }
+    }
+    final body = {'id': 0, 'userId': 0, 'products': products};
+    final res = await _dataService.postData<Map<String, dynamic>>(
+      endPoint: DataConsts.cartsAPI,
+      data: body,
+      fromJson: (j) => j as Map<String, dynamic>,
+    );
+    checkoutLoading.value = false;
+    if (res is DataSuccess<Map<String, dynamic>>) {
+      return (true, null);
+    }
+    if (res is DataFailed<Map<String, dynamic>> && res.error != null) {
+      final data = res.error!.data;
+      String msg = 'فشل إتمام الطلب';
+      if (data is Map && data['message'] != null) {
+        msg = data['message'].toString();
+      } else if (data != null) {
+        msg = data.toString();
+      }
+      return (false, msg);
+    }
+    return (false, 'فشل إتمام الطلب');
   }
 }

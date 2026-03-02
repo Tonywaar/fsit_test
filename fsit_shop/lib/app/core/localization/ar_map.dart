@@ -23,6 +23,8 @@ Map<String, String> ar = {
   TStrings.delivery: "التوصيل",
   TStrings.total: "الإجمالي",
   TStrings.checkout: "إتمام الطلب",
+  TStrings.orderPlacedSuccess: "تم إرسال الطلب بنجاح",
+  TStrings.errorGeneric: "حدث خطأ",
   TStrings.quantity: "الكمية",
   TStrings.addToCart: "إضافة للسلة",
   TStrings.productLoadFailed: "فشل تحميل المنتج",

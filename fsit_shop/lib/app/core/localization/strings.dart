@@ -28,6 +28,8 @@ class TStrings {
   static String delivery = "delivery";
   static String total = "total";
   static String checkout = "checkout";
+  static String orderPlacedSuccess = "orderPlacedSuccess";
+  static String errorGeneric = "errorGeneric";
 
   // Product details
   static String quantity = "quantity";

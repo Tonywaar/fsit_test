@@ -23,6 +23,8 @@ Map<String, String> en = {
   TStrings.delivery: "Delivery",
   TStrings.total: "Total",
   TStrings.checkout: "Checkout",
+  TStrings.orderPlacedSuccess: "Order placed successfully",
+  TStrings.errorGeneric: "Something went wrong",
   TStrings.quantity: "Quantity",
   TStrings.addToCart: "Add to Cart",
   TStrings.productLoadFailed: "Failed to load product",

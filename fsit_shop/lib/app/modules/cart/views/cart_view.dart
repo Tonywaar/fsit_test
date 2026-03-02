@@ -28,7 +28,7 @@ class CartView extends GetView<CartController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.shopping_cart_outlined, size: 80.sp, color: TColors.greyColor),
+                Icon(IconsaxPlusBroken.shopping_cart, size: 80.sp, color: TColors.greyColor),
                 16.verticalSpace,
                 Text(
                   TStrings.cartEmpty.tr,
@@ -161,6 +161,21 @@ class _CartItemTile extends GetView<CartController> {
 }
 
 class _OrderSummary extends GetView<CartController> {
+  Future<void> _onCheckout(BuildContext context) async {
+    final (success, errorMessage) = await controller.submitCart();
+    if (!context.mounted) return;
+    if (success) {
+      controller.clearCart();
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(TStrings.orderPlacedSuccess.tr), backgroundColor: TColors.primary));
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(errorMessage ?? TStrings.errorGeneric.tr), backgroundColor: Colors.red));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final subtotal = controller.subtotal;
@@ -192,7 +207,13 @@ class _OrderSummary extends GetView<CartController> {
             ],
           ),
           16.verticalSpace,
-          CustomButton(title: TStrings.checkout.tr, onTap: () {}),
+          Obx(
+            () => CustomButton(
+              title: TStrings.checkout.tr,
+              onTap: () => _onCheckout(context),
+              isLoading: controller.checkoutLoading.value,
+            ),
+          ),
         ],
       ),
     );
