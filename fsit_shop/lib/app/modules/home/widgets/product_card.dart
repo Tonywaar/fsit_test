@@ -12,12 +12,8 @@ class ProductCard extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     final cartController = Get.find<CartController>();
-    return Material(
-      color: TColors.whiteColor,
-      borderRadius: BorderRadius.circular(16.r),
-      elevation: 5,
-      shadowColor: TColors.greyColor.withValues(alpha: 0.15),
-      clipBehavior: Clip.antiAlias,
+    return CustomCard(
+      padding: 2.r,
       child: InkWell(
         onTap: () => Get.toNamed(Routes.PRODUCT_DETAILS, arguments: product.id),
         child: Column(
@@ -53,7 +49,7 @@ class ProductCard extends GetView<HomeController> {
                           padding: EdgeInsets.all(6.w),
                           decoration: BoxDecoration(
                             gradient: TColors.gradient,
-                            borderRadius: BorderRadius.circular(8.r),
+                            shape: BoxShape.circle,
                             boxShadow: [TColors.boxShadow(color: TColors.primary)],
                           ),
                           child: Icon(Icons.add, size: 18.sp, color: TColors.whiteColor),

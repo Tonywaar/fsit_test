@@ -62,16 +62,7 @@ class _CartItemTile extends GetView<CartController> {
   @override
   Widget build(BuildContext context) {
     final p = item.product;
-    return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(12.w),
-      decoration: BoxDecoration(
-        color: TColors.whiteColor,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(color: TColors.greyColor.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
+    return CustomCard(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -165,7 +156,7 @@ class _CartItemTile extends GetView<CartController> {
           ),
         ],
       ),
-    );
+    ).paddingOnly(bottom: 12.h);
   }
 }
 
@@ -175,15 +166,7 @@ class _OrderSummary extends GetView<CartController> {
     final subtotal = controller.subtotal;
     final delivery = subtotal > 0 ? 10.0 : 0.0;
     final total = subtotal + delivery;
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: TColors.whiteColor,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(color: TColors.greyColor.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
+    return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

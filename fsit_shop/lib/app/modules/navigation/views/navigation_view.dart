@@ -33,6 +33,7 @@ class NavigationView extends GetView<NavigationController> {
             NavigationDestination(
               icon: Badge(
                 isLabelVisible: cartCount > 0,
+                backgroundColor: TColors.primary,
                 label: cartCount > 0 ? Text('$cartCount', style: TextStyle(fontSize: 10.sp)) : null,
                 child: const Icon(IconsaxPlusLinear.shopping_cart),
               ),

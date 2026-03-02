@@ -38,19 +38,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Container(
-                      padding: EdgeInsets.all(16.w),
-                      decoration: BoxDecoration(
-                        color: TColors.whiteColor,
-                        borderRadius: BorderRadius.circular(16.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: TColors.greyColor.withValues(alpha: 0.15),
-                            blurRadius: 10,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
+                    CustomCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -84,19 +72,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                       ),
                     ),
                     16.verticalSpace,
-                    Container(
-                      padding: EdgeInsets.all(16.w),
-                      decoration: BoxDecoration(
-                        color: TColors.whiteColor,
-                        borderRadius: BorderRadius.circular(16.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: TColors.greyColor.withValues(alpha: 0.15),
-                            blurRadius: 10,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
+                    CustomCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

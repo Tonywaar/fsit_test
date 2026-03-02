@@ -26,21 +26,8 @@ class SettingsView extends GetView<SettingsController> {
         child: Column(
           children: [
             12.verticalSpace,
-            Container(
-              width: Get.width,
+            CustomCard(
               height: 75,
-              padding: EdgeInsets.all(12.r),
-              decoration: BoxDecoration(
-                color: TColors.whiteColor,
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: TColors.greyColor.withValues(alpha: 0.15),
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
               child: Row(
                 children: [
                   AspectRatio(
@@ -80,14 +67,8 @@ class SettingsView extends GetView<SettingsController> {
   }
 
   Widget _buildOptionsList(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: TColors.whiteColor,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(color: TColors.greyColor.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
+    return CustomCard(
+      noPadding: true,
       child: Column(
         children: [
           _listTile(context, icon: IconsaxPlusLinear.receipt_2_1, title: TStrings.orders.tr, onTap: () {}),

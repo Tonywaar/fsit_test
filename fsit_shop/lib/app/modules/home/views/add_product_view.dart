@@ -38,11 +38,10 @@ class AddProductView extends GetView<AddProductController> {
                 child: const Center(child: CircularProgressIndicator()),
               );
             }
-            return _card(
+            return CustomCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  16.verticalSpace,
                   LabeledTextField(
                     label: TStrings.productImage.tr,
                     hint: TStrings.imageUrlHint.tr,
@@ -81,7 +80,7 @@ class AddProductView extends GetView<AddProductController> {
                     children: [
                       Row(
                         children: [
-                          Icon(IconsaxPlusLinear.box, color: TColors.primary, size: 18.sp),
+                          Icon(IconsaxPlusLinear.category, color: TColors.primary, size: 18.sp),
                           6.horizontalSpace,
                           Text(TStrings.category.tr, style: Theme.of(context).textTheme.titleMedium),
                         ],
@@ -134,20 +133,6 @@ class AddProductView extends GetView<AddProductController> {
           }),
         ),
       ),
-    );
-  }
-
-  Widget _card({required Widget child}) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: TColors.whiteColor,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(color: TColors.greyColor.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
-      child: child,
     );
   }
 

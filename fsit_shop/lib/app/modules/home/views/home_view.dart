@@ -12,12 +12,19 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: TColors.bgColor,
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: IconButton(
         onPressed: () => Get.toNamed(Routes.ADD_PRODUCT),
-        backgroundColor: TColors.primary,
-        foregroundColor: TColors.whiteColor,
         tooltip: TStrings.addProduct.tr,
-        child: Icon(Icons.add, color: TColors.whiteColor),
+        icon: Container(
+          padding: EdgeInsets.all(18.r),
+          decoration: BoxDecoration(
+            color: Colors.red,
+            gradient: TColors.gradient,
+            shape: BoxShape.circle,
+            boxShadow: [TColors.boxShadow(color: TColors.primary)],
+          ),
+          child: Icon(Icons.add, color: TColors.whiteColor),
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: () => controller.loadProducts(),
