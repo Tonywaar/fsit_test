@@ -105,7 +105,6 @@ class SettingsView extends GetView<SettingsController> {
                   CustomLanguageSwitch(
                     value: controller.isArabic.value,
                     onChanged: () => controller.toggleLanguage(!controller.isArabic.value),
-                    activeThumbColor: TColors.primary,
                   ),
                 ],
               ),
@@ -145,9 +144,8 @@ class SettingsView extends GetView<SettingsController> {
 class CustomLanguageSwitch extends StatefulWidget {
   final bool value;
   final void Function() onChanged;
-  final Color activeThumbColor;
 
-  const CustomLanguageSwitch({super.key, required this.value, required this.onChanged, required this.activeThumbColor});
+  const CustomLanguageSwitch({super.key, required this.value, required this.onChanged});
 
   @override
   State<CustomLanguageSwitch> createState() => _CustomLanguageSwitchState();
@@ -179,7 +177,7 @@ class _CustomLanguageSwitchState extends State<CustomLanguageSwitch> {
                   width: 50,
                   height: Get.height,
                   margin: EdgeInsets.all(3.w),
-                  decoration: BoxDecoration(color: widget.activeThumbColor, borderRadius: BorderRadius.circular(155.r)),
+                  decoration: BoxDecoration(gradient: TColors.gradient, borderRadius: BorderRadius.circular(155.r)),
                 ),
               ),
               // Labels

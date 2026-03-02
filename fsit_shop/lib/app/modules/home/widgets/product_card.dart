@@ -52,7 +52,7 @@ class ProductCard extends GetView<HomeController> {
                         child: Container(
                           padding: EdgeInsets.all(6.w),
                           decoration: BoxDecoration(
-                            color: TColors.primary,
+                            gradient: TColors.gradient,
                             borderRadius: BorderRadius.circular(8.r),
                             boxShadow: [TColors.boxShadow(color: TColors.primary)],
                           ),

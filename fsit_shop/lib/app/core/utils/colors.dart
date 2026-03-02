@@ -18,7 +18,7 @@ class TColors {
   static const Color textGrey = Color(0xFF555555);
 
   static BoxShadow boxShadow({Color? color}) {
-    return BoxShadow(color: (color ?? textPrimary).withValues(alpha: .25), blurRadius: 5, offset: const Offset(0, 5));
+    return BoxShadow(color: (color ?? textPrimary).withValues(alpha: .35), blurRadius: 5, offset: const Offset(0, 5));
   }
 
   static LinearGradient gradient = LinearGradient(

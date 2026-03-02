@@ -74,6 +74,7 @@ class _CustomButtonState extends State<CustomButton> {
                 padding: widget.padding ?? EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(widget.radius ?? 18.r),
+                  gradient: TColors.gradient,
                   color: widget.color,
                   border: widget.withBorder && !widget.isColorsToggled
                       ? Border.all(color: widget.borderColor ?? Theme.of(context).dividerColor)
