@@ -1,16 +1,30 @@
-# fsit_shop
+# Future Solution Shop Test App
 
-A new Flutter project.
+تطبيق متجر إلكتروني بسيط بـ Flutter يعرض منتجات من Fake Store API.
 
-## Getting Started
+## ماذا يفعل التطبيق
 
-This project is a starting point for a Flutter application.
+- **الرئيسية:** عرض المنتجات، تصنيفات (مستخرجة من المنتجات)، بحث، وإضافة للسلة. زر عائم لإضافة منتج جديد.
+- **تفاصيل المنتج:** اختيار الكمية وإضافة للسلة.
+- **السلة:** عرض العناصر، تعديل الكميات، ملخص الطلب.
+- **الإعدادات:** قائمة خيارات + سويتش لغة (عربي / إنجليزي).
 
-A few resources to get you started if this is your first Flutter project:
+**السلة محلية:** لأن Fake Store API لا توفر سلة مرتبطة بمستخدم، السلة تُخزَّن على الجهاز (Get Storage) وتُدار عبر `CartService` و `CartController`. ولكن عند اتمام الطلب يتم ارسال كافة المعلومات داخل السلة الى السيرفر على انها سلة جديدة
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## التقنيات
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter، GetX (حالة + تنقل + ترجمة)، Dio، Get Storage، flutter_screenutil، Skeletonizer (تحميل)، خط Rubik.
+
+## هيكل المشروع
+
+- `lib/app/core/` — ثيم، ألوان، ترجمات، CartService، widgets مشتركة.
+- `lib/app/data/` — DataService وثوابت الـ API ونماذج المنتج والسلة.
+- `lib/app/modules/` — navigation، home، cart، settings (كل واحد: controller + view).
+- `lib/app/routes/` — مسارات GetX.
+
+## التشغيل
+
+```bash
+flutter pub get
+flutter run
+```
