@@ -156,7 +156,7 @@ class HomeView extends GetView<HomeController> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: controller.categories.length,
-        separatorBuilder: (_, __) => SizedBox(width: 8.w),
+        separatorBuilder: (_, __) => 8.horizontalSpace,
         itemBuilder: (_, i) {
           final cat = controller.categories[i];
           return Obx(() {

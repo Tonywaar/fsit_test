@@ -60,7 +60,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                               context,
                             ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600, color: TColors.textPrimary),
                           ),
-                          SizedBox(height: 8.h),
+                          8.verticalSpace,
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -69,11 +69,11 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                 style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold, color: TColors.primary),
                               ).expanded(),
                               RatingStar(value: (product.rating?.rate ?? 0) / 5),
-                              SizedBox(width: 5),
+                              5.horizontalSpace,
                               Text("${product.rating?.rate.toString() ?? ""} (${product.rating?.count})"),
                             ],
                           ),
-                          SizedBox(height: 12.h),
+                          12.verticalSpace,
                           Text(
                             product.description ?? '',
                             style: Theme.of(
@@ -83,7 +83,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 16.h),
+                    16.verticalSpace,
                     Container(
                       padding: EdgeInsets.all(16.w),
                       decoration: BoxDecoration(
@@ -114,7 +114,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                         icon: Icon(Icons.remove, size: 22.sp),
                                       ),
                                     ),
-                                    SizedBox(width: 16.w),
+                                    16.horizontalSpace,
                                     Obx(
                                       () => Text(
                                         '${controller.quantity.value}',
@@ -123,7 +123,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                         ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                                       ),
                                     ),
-                                    SizedBox(width: 16.w),
+                                    16.horizontalSpace,
                                     IconButton(
                                       onPressed: controller.incrementQuantity,
                                       style: IconButton.styleFrom(backgroundColor: TColors.whiteColor),
@@ -132,7 +132,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                   ],
                                 ),
                               ),
-                              SizedBox(width: 12.w),
+                              12.horizontalSpace,
                               CustomButton(
                                 title:
                                     "${TStrings.addToCart.tr} (\$ ${(controller.quantity.value * (product.price ?? 0)).toStringAsFixed(2)})",
@@ -144,7 +144,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 24.h),
+                    24.verticalSpace,
                   ],
                 ),
               ),

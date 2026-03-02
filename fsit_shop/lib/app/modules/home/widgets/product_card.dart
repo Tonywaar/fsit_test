@@ -37,7 +37,7 @@ class ProductCard extends GetView<HomeController> {
                       context,
                     ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500, color: TColors.textPrimary),
                   ),
-                  SizedBox(height: 8.h),
+                  8.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

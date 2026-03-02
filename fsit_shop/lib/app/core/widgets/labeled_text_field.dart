@@ -92,7 +92,7 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
           ],
         ),
 
-        SizedBox(height: 12.h),
+        12.verticalSpace,
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

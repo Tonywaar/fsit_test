@@ -1,15 +1,5 @@
 import 'package:fsit_shop/export.dart';
 
-extension IntExtension on int {
-  SizedBox get sh => SizedBox(height: toDouble());
-
-  SizedBox get sw => SizedBox(width: toDouble());
-
-  SizedBox get swh => SizedBox(height: toDouble(), width: toDouble());
-
-  RxInt get obs => RxInt(this);
-}
-
 extension WidgetExtension on Widget {
   Widget sb({double? h, double? w}) => SizedBox(height: h, width: w, child: this);
 

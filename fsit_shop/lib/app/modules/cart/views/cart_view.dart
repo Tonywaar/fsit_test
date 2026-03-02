@@ -29,7 +29,7 @@ class CartView extends GetView<CartController> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.shopping_cart_outlined, size: 80.sp, color: TColors.greyColor),
-                SizedBox(height: 16.h),
+                16.verticalSpace,
                 Text(
                   TStrings.cartEmpty.tr,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textGrey),
@@ -44,7 +44,7 @@ class CartView extends GetView<CartController> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ...items.map((item) => _CartItemTile(item: item)),
-              SizedBox(height: 16.h),
+              16.verticalSpace,
               _OrderSummary(),
             ],
           ),
@@ -79,7 +79,7 @@ class _CartItemTile extends GetView<CartController> {
             borderRadius: BorderRadius.circular(12.r),
             child: SizedBox(width: 80.w, height: 80.w, child: NetworkMedia(p.image ?? '', isCover: false)),
           ),
-          SizedBox(width: 12.w),
+          12.horizontalSpace,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +96,7 @@ class _CartItemTile extends GetView<CartController> {
                     ),
                   ],
                 ),
-                SizedBox(height: 4.h),
+                4.verticalSpace,
                 Text(
                   '\$${p.price?.toStringAsFixed(2) ?? '0'}',
                   style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: TColors.primary),
@@ -119,7 +119,7 @@ class _CartItemTile extends GetView<CartController> {
                         child: Icon(IconsaxPlusLinear.trash, color: TColors.primary, size: 17),
                       ),
                     ),
-                    SizedBox(width: 12.w),
+                    12.horizontalSpace,
                     Container(
                       height: 35,
                       decoration: BoxDecoration(
@@ -179,7 +179,7 @@ class _OrderSummary extends GetView<CartController> {
             TStrings.orderSummary.tr,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
-          SizedBox(height: 12.h),
+          12.verticalSpace,
           _row(context, TStrings.subtotal.tr, subtotal),
           _row(context, TStrings.delivery.tr, delivery),
           Divider(height: 24.h),
@@ -196,7 +196,7 @@ class _OrderSummary extends GetView<CartController> {
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          16.verticalSpace,
           CustomButton(title: TStrings.checkout.tr, onTap: () {}),
         ],
       ),

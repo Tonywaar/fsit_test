@@ -4,7 +4,7 @@ export 'package:flutter/foundation.dart';
 export 'package:flutter/material.dart';
 export 'package:flutter/services.dart';
 export 'package:flutter_screenutil/flutter_screenutil.dart';
-export 'package:get/get.dart' hide WidgetPaddingX, WidgetMarginX, WidgetSliverBoxX, StringExtension, IntExtension;
+export 'package:get/get.dart' hide WidgetPaddingX, WidgetMarginX, WidgetSliverBoxX, StringExtension;
 export 'package:iconsax_plus/iconsax_plus.dart';
 export 'package:measure_size_builder/measure_size_builder.dart';
 

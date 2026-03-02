@@ -52,13 +52,11 @@ class SettingsView extends GetView<SettingsController> {
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text("ع"),
-                    Switch(
-                      value: !controller.isArabic.value,
-                      onChanged: (v) => controller.toggleLanguage(!v),
+                    CustomLanguageSwitch(
+                      value: controller.isArabic.value,
+                      onChanged: () => controller.toggleLanguage(!controller.isArabic.value),
                       activeThumbColor: TColors.primary,
                     ),
-                    Text("En"),
                   ],
                 ),
               ),
@@ -93,4 +91,76 @@ class SettingsView extends GetView<SettingsController> {
 
   Widget _divider() =>
       Divider(height: 1, indent: 56.w, endIndent: 16.w, color: TColors.greyColor.withValues(alpha: 0.3));
+}
+
+class CustomLanguageSwitch extends StatefulWidget {
+  final bool value;
+  final void Function() onChanged;
+  final Color activeThumbColor;
+
+  const CustomLanguageSwitch({super.key, required this.value, required this.onChanged, required this.activeThumbColor});
+
+  @override
+  State<CustomLanguageSwitch> createState() => _CustomLanguageSwitchState();
+}
+
+class _CustomLanguageSwitchState extends State<CustomLanguageSwitch> {
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: GestureDetector(
+        onTap: widget.onChanged,
+        child: Container(
+          width: 100,
+          margin: EdgeInsets.symmetric(vertical: 10.h),
+          decoration: BoxDecoration(
+            color: TColors.greyColor.withValues(alpha: .15),
+            borderRadius: BorderRadius.circular(155.r),
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              // Indicator
+              AnimatedAlign(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeInOut,
+                alignment: widget.value ? Alignment.centerRight : Alignment.centerLeft,
+                child: Container(
+                  width: 50,
+                  height: Get.height,
+                  margin: EdgeInsets.all(3.w),
+                  decoration: BoxDecoration(color: widget.activeThumbColor, borderRadius: BorderRadius.circular(155.r)),
+                ),
+              ),
+              // Labels
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 12.w),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 10,
+                  children: [_buildLabel("En", !widget.value), _buildLabel("ع", widget.value)],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text, bool isActive) {
+    return Expanded(
+      child: Center(
+        child: Text(
+          text,
+          style: TextStyle(
+            color: isActive ? TColors.whiteColor : TColors.textPrimary,
+            fontWeight: FontWeight.w600,
+            fontSize: 14.sp,
+          ),
+        ),
+      ),
+    );
+  }
 }

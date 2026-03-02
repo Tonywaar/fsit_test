@@ -42,7 +42,7 @@ class AddProductView extends GetView<AddProductController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SizedBox(height: 16.h),
+                  16.verticalSpace,
                   LabeledTextField(
                     label: TStrings.productImage.tr,
                     hint: TStrings.imageUrlHint.tr,
@@ -86,12 +86,12 @@ class AddProductView extends GetView<AddProductController> {
                           Text(TStrings.category.tr, style: Theme.of(context).textTheme.titleMedium),
                         ],
                       ),
-                      SizedBox(height: 12.h),
+                      12.verticalSpace,
                       _buildCategoryDropdown(context),
                     ],
                   ),
 
-                  SizedBox(height: 16.h),
+                  16.verticalSpace,
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -102,7 +102,7 @@ class AddProductView extends GetView<AddProductController> {
                           Text(TStrings.description.tr, style: Theme.of(context).textTheme.titleMedium),
                         ],
                       ),
-                      SizedBox(height: 12.h),
+                      12.verticalSpace,
                       TextFormField(
                         controller: _descriptionController,
                         maxLines: 4,
@@ -119,7 +119,7 @@ class AddProductView extends GetView<AddProductController> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 24.h),
+                  24.verticalSpace,
                   Obx(
                     () => CustomButton(
                       title: TStrings.addProduct.tr,
@@ -206,16 +206,15 @@ class AddProductView extends GetView<AddProductController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.check_circle, color: TColors.greenColor, size: 56.sp),
-              SizedBox(height: 16.h),
+              16.verticalSpace,
               Text(
                 TStrings.productAdded.tr,
-                style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: TColors.textPrimary,
-                    ),
+                style: Theme.of(
+                  ctx,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600, color: TColors.textPrimary),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 24.h),
+              24.verticalSpace,
               CustomButton(
                 title: TStrings.backToHome.tr,
                 onTap: () {
@@ -248,27 +247,22 @@ class AddProductView extends GetView<AddProductController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.error_outline, color: TColors.redColor, size: 56.sp),
-              SizedBox(height: 16.h),
+              16.verticalSpace,
               Text(
                 TStrings.productAddFailed.tr,
-                style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: TColors.textPrimary,
-                    ),
+                style: Theme.of(
+                  ctx,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600, color: TColors.textPrimary),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 12.h),
+              12.verticalSpace,
               Text(
                 message,
                 style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: TColors.textGrey),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 24.h),
-              CustomButton(
-                title: TStrings.ok.tr,
-                onTap: () => Get.back(),
-                height: 52.h,
-              ),
+              24.verticalSpace,
+              CustomButton(title: TStrings.ok.tr, onTap: () => Get.back(), height: 52.h),
             ],
           ),
         ),

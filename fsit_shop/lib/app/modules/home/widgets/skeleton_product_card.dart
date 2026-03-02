@@ -18,7 +18,7 @@ class SkeletonProductCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Product title placeholder text', style: Theme.of(context).textTheme.bodyMedium),
-                SizedBox(height: 8.h),
+                8.verticalSpace,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
